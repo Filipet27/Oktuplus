@@ -1,36 +1,46 @@
 #include <bits/stdc++.h>
-
 using namespace std;
-int busca_binaria(int ini,int fim);
+using ll = long long;
 
-int main(){
-int n,x,y,div;
-int k=0;
-int maior;
-vector<int>vet;
-int soma=0;
-cin>>n>>x;
-for (size_t i = 0; i < n; i++)
-{
-   cin>>y;
-   vet.push_back(y);
-   soma+=vet[i];
+int n, k;
+vector<ll> v;
+
+bool valido(ll x) {
+    ll soma = 0, qtde = 1;
+    for (auto& i : v) {
+        soma += i;
+        if (soma > x) {
+            qtde++;
+            soma = i;
+        }
+    }
+    return qtde <= k;
 }
-int maior_elemento=*max(vet.begin(),vet.end());
-x = busca_binaria(maior_elemento,soma);
 
+ll bs() {
+    ll l = *max_element(v.begin(), v.end()), r = LLONG_MAX, mid;
 
+    while (l <= r) {
+        ll mid = l+(r-l)/2;
 
-
-
-
-    return 0;
-}
-int busca_binaria(int ini,int fim){
-    int meio;
-    while(ini<fim){
-        meio=(ini+fim)/2;
-        
+        if (valido(mid))
+            r = mid - 1;
+        else
+            l = mid + 1;
     }
 
+    return l;
+}
+
+int main() {
+    ios_base::sync_with_stdio(0); cin.tie(0);
+
+    cin >> n >> k;
+    v.resize(n);
+    for (auto& i : v)
+        cin >> i;
+
+    cout << bs() << '\n';
+
+    return 0;
 }
